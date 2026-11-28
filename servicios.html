@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Airbat Services SRL: proyecto académico de recuperación digital y servicios de refrigeración.">
+
+    <title>Servicios reinventados | Airbat Reboot</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#principal">Saltar al contenido</a>
+
+    <!-- Encabezado y navegación -->
+    <header class="header">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">
+                <span class="logo">
+                    <img src="logo-nav.svg" alt="Airbat Services SRL">
+                </span>
+                <span class="brand-tag">REBOOT / 01</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Historia</a>
+                <a href="servicios.html" aria-current="page">Servicios</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <button id="tema" class="outline" type="button" aria-pressed="false">
+                Modo oscuro
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="principal" class="wrap">
+
+        <!-- Introducción a los servicios -->
+        <section class="pagehero">
+
+            <p class="eyebrow">02 / SERVICIOS REINVENTADOS</p>
+
+            <h1>
+                Confort, <span class="accent">reiniciado.</span>
+            </h1>
+
+            <p class="lead narrow">
+                Venta, instalación, mantenimiento y reparación de equipos
+                de aire acondicionado y refrigeración para hogares y negocios.
+            </p>
+
+        </section>
+
+        <!-- Servicios disponibles -->
+        <section class="grid two" aria-label="Servicios">
+
+            <!-- Venta de equipos -->
+            <article class="card">
+
+                <span class="num">01 / EQUIPOS</span>
+
+                <h2>Venta</h2>
+
+                <p>
+                    Orientación para elegir equipos según las necesidades
+                    del espacio.
+                </p>
+
+                <a class="textlink" href="contacto.html?servicio=Venta">
+                    Consultar equipos →
+                </a>
+
+            </article>
+
+            <!-- Instalación -->
+            <article class="card">
+
+                <span class="num">02 / INSTALACIÓN</span>
+
+                <h2>Instalación</h2>
+
+                <p>
+                    Consulta para instalar equipos de aire acondicionado
+                    y sistemas de refrigeración.
+                </p>
+
+                <a class="textlink" href="contacto.html?servicio=Instalación">
+                    Solicitar instalación →
+                </a>
+
+            </article>
+
+            <!-- Mantenimiento -->
+            <article class="card">
+
+                <span class="num">03 / PREVENCIÓN</span>
+
+                <h2>Mantenimiento</h2>
+
+                <p>
+                    Revisión y limpieza para ayudar a mantener
+                    el rendimiento de los equipos.
+                </p>
+
+                <a class="textlink" href="contacto.html?servicio=Mantenimiento">
+                    Solicitar mantenimiento →
+                </a>
+
+            </article>
+
+            <!-- Reparación -->
+            <article class="card">
+
+                <span class="num">04 / RECUPERACIÓN</span>
+
+                <h2>Reparación</h2>
+
+                <p>
+                    Consulta técnica ante fallas de funcionamiento.
+                </p>
+
+                <a class="textlink" href="contacto.html?servicio=Reparación">
+                    Solicitar reparación →
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- Cotizador interactivo -->
+        <section class="section split" id="cotizacion">
+
+            <div>
+
+                <p class="eyebrow">HERRAMIENTA / 01</p>
+
+                <h2>Calcula una cotización orientativa</h2>
+
+                <p>
+                    Selecciona el servicio y la cantidad de equipos.
+                    Los montos son datos ficticios para el reto;
+                    no representan precios oficiales de Airbat.
+                </p>
+
+            </div>
+
+            <!-- Formulario de cotización -->
+            <form id="cotizar" class="card">
+
+                <label for="tipo">Servicio</label>
+
+                <select id="tipo" required>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                    <option value="Instalación">Instalación</option>
+                    <option value="Reparación">Reparación (diagnóstico)</option>
+                </select>
+
+                <label for="cantidad">Cantidad de equipos</label>
+
+                <input id="cantidad"
+                       type="number"
+                       min="1"
+                       max="20"
+                       value="1"
+                       required>
+
+                <button type="submit">
+                    Calcular estimación
+                </button>
+
+                <!-- Resultado del cálculo -->
+                <output id="total" aria-live="polite"></output>
+
+                <a id="cot-contacto"
+                   class="textlink"
+                   href="contacto.html"
+                   hidden>
+                    Solicitar una cotización real →
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- Consulta meteorológica mediante API externa -->
+        <section class="section">
+
+            <p class="eyebrow">HERRAMIENTA / 02 · API EXTERNA</p>
+
+            <h2>Clima de Santo Domingo</h2>
+
+            <p>
+                Consulta la temperatura y humedad actuales mediante
+                Open-Meteo como información orientativa para el confort
+                térmico. Los servicios siguen disponibles si la API falla.
+            </p>
+
+            <button id="clima" type="button">
+                Consultar clima
+            </button>
+
+            <!-- Resultado de la consulta -->
+            <p id="clima-estado" role="status">
+                Consulta bajo demanda.
+            </p>
+
+            <small>
+                Fuente:
+                <a href="https://open-meteo.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open-Meteo
+                </a>.
+            </small>
+
+        </section>
+
+        <!-- Marcas disponibles -->
+        <section class="section">
+
+            <h2>Marcas</h2>
+
+            <div class="tags">
+                <span>Lennox</span>
+                <span>TGM</span>
+                <span>Airmax</span>
+                <span>Daikin</span>
+                <span>Mlexus</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="wrap foot">
+
+            <div>
+
+                <strong>AIRBAT / REBOOT</strong>
+
+                <p>
+                    Refrigeración y aire acondicionado · Santo Domingo Oeste.
+                </p>
+
+            </div>
+
+            <div>
+
+                <a href="tel:+18298800419">829-880-0419</a> ·
+
+                <a href="https://www.instagram.com/airbatservicessrl/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <p>
+                    <small>
+                        Proyecto académico. El incidente digital y sus
+                        evidencias son ficticios.
+                    </small>
+                </p>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Botón para abrir el asistente virtual -->
+    <button id="abrir-chat"
+            class="chat-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="chat">
+        Asistente AIRA
+    </button>
+
+    <!-- Asistente virtual -->
+    <aside id="chat"
+           class="chat"
+           hidden
+           aria-label="Asistente virtual">
+
+        <div class="chat-head">
+
+            <strong>AIRA / asistencia</strong>
+
+            <button id="cerrar-chat"
+                    type="button"
+                    class="outline"
+                    aria-label="Cerrar asistente">
+                ×
+            </button>
+
+        </div>
+
+        <!-- Historial de mensajes -->
+        <div id="mensajes"
+             role="log"
+             aria-live="polite"
+             tabindex="0">
+
+            <p class="bubble bot">
+                ¡Hola! Soy AIRA, un asistente local.
+                Pregúntame por instalación, mantenimiento,
+                reparación, horario o ubicación.
+            </p>
+
+        </div>
+
+        <!-- Preguntas rápidas -->
+        <div class="quick">
+
+            <button type="button" data-pregunta="Servicios">
+                Servicios
+            </button>
+
+            <button type="button" data-pregunta="Horario">
+                Horario
+            </button>
+
+            <button type="button" data-pregunta="Cotización">
+                Cotización
+            </button>
+
+        </div>
+
+        <!-- Formulario del asistente -->
+        <form id="chat-form">
+
+            <label for="pregunta" class="sr">
+                Tu pregunta
+            </label>
+
+            <input id="pregunta"
+                   maxlength="200"
+                   required
+                   placeholder="Escribe tu pregunta">
+
+            <button type="submit">Enviar</button>
+
+        </form>
+
+        <small>
+            Respuestas predefinidas; no utiliza IA externa.
+        </small>
+
+    </aside>
+
+</body>
+
+</html>

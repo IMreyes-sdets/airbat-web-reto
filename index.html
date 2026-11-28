@@ -1,214 +1,383 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airbat Services SRL</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Airbat Services SRL: proyecto académico de recuperación digital y servicios de refrigeración.">
+
+    <title>Historia del misterio | Airbat Reboot</title>
+
     <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navegacion">
-            <a class="logo" href="index.html" title="Ir al inicio">
-                <img src="imagenes/logo-nav.svg"
-                     alt="Airbat Services SRL - Ir al inicio">
+    <a class="skip" href="#principal">Saltar al contenido</a>
+
+    <!-- Encabezado y navegación -->
+    <header class="header">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">
+                <span class="logo">
+                    <img src="logo-nav.svg" alt="Airbat Services SRL">
+                </span>
+                <span class="brand-tag">REBOOT / 01</span>
             </a>
 
-            <div class="menu">
-                <a href="#servicios">Servicios</a>
-                <a href="#nosotros">Nosotros</a>
-                <a href="#marcas">Marcas</a>
-                <a href="#contacto">Contacto</a>
-                <a href="#blog">Blog</a>
-                <a href="#faq">Preguntas frecuentes</a>
-            </div>
-        </nav>
+            <nav aria-label="Navegación principal">
+                <a href="index.html" aria-current="page">Historia</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <button id="tema" class="outline" type="button" aria-pressed="false">
+                Modo oscuro
+            </button>
+
+        </div>
     </header>
 
-    <main>
+    <!-- Contenido principal -->
+    <main id="principal" class="wrap">
 
-        <section id="inicio" class="hero">
-            <div class="hero-texto">
-                <p class="etiqueta">REFRIGERACIÓN Y AIRE ACONDICIONADO</p>
+        <!-- Presentación de la empresa -->
+        <section class="hero">
 
-                <h1>Soluciones para tu hogar o negocio</h1>
+            <div>
 
-                <p>
-                    Venta, instalación, mantenimiento y reparación de aires
-                    acondicionados y sistemas de refrigeración.
+                <p class="eyebrow">
+                    <span class="dot"></span>
+                    SISTEMA RESTAURADO / AIRBAT 2.0
                 </p>
 
-                <a class="boton" href="https://wa.me/18298800419" target="_blank">
-                    Escríbenos por WhatsApp
-                </a>
+                <h1>
+                    Nos borraron.<br>
+                    <span class="glitch" data-text="Volvimos.">
+                        Volvimos.
+                    </span>
+                </h1>
+
+                <p class="lead">
+                    El frío nunca se rindió. Reinventamos nuestra presencia
+                    digital para que tu hogar y tu negocio sigan funcionando.
+                </p>
+
+                <div class="actions">
+
+                    <a class="btn" href="servicios.html">
+                        Explorar servicios
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a class="btn secondary" href="contacto.html">
+                        Ver evidencias
+                    </a>
+
+                </div>
+
+                <p class="fine">
+                    RETO ACADÉMICO · HISTORIA FICTICIA
+                </p>
+
             </div>
 
-            <div class="hero-imagen">
-                <img src="imagenes/negocio.png"
-                     alt="Airbat Services SRL frente al negocio">
-            </div>
+            <!-- Fotografía de la empresa -->
+            <figure class="hero-photo">
+
+                <img src="negocio.webp"
+                     alt="Fotografía original del negocio Airbat Services SRL">
+
+                <figcaption>
+                    <span class="dot"></span>
+                    IDENTIDAD RECUPERADA / ARCHIVO 01
+                </figcaption>
+
+            </figure>
+
         </section>
 
-        <section id="nosotros" class="seccion">
-            <h2>Sobre nosotros</h2>
+        <!-- Historia del misterio -->
+        <section class="section" aria-labelledby="historia">
 
-            <p>
-                Airbat Services SRL es un negocio dedicado a la venta,
-                instalación, mantenimiento y reparación de aires acondicionados
-                y sistemas de refrigeración.
+            <p class="eyebrow">01 / EXPEDIENTE</p>
+
+            <h2 id="historia">
+                El misterio de la desaparición
+            </h2>
+
+            <p class="lead narrow">
+                Una mañana, Airbat perdió su página, sus redes y su
+                visibilidad digital. Un USB apareció con un mensaje:
+                «Tu negocio ha sido borrado de la existencia digital».
+                En esta historia simulada, reconstruimos la empresa desde cero.
             </p>
-        </section>
 
-        <section id="servicios" class="seccion">
-            <h2>Nuestros servicios</h2>
+            <div class="grid three">
 
-            <div class="contenedor-tarjetas">
+                <!-- Desaparición digital -->
+                <article class="card">
 
-                <div class="tarjeta">
-                    <h3>Venta</h3>
+                    <span class="num">01</span>
+
+                    <h3>Desaparición</h3>
+
                     <p>
-                        Venta de equipos de aire acondicionado para hogares
-                        y negocios.
+                        Los clientes no podían encontrar los canales
+                        digitales de Airbat.
                     </p>
-                </div>
 
-                <div class="tarjeta">
-                    <h3>Instalación</h3>
-                    <p>
-                        Instalación de aires acondicionados y sistemas de
-                        refrigeración.
-                    </p>
-                </div>
+                </article>
 
-                <div class="tarjeta">
-                    <h3>Mantenimiento</h3>
-                    <p>
-                        Mantenimiento para ayudar a mantener los equipos
-                        funcionando correctamente.
-                    </p>
-                </div>
+                <!-- Mensaje misterioso -->
+                <article class="card">
 
-                <div class="tarjeta">
-                    <h3>Reparación</h3>
+                    <span class="num">02</span>
+
+                    <h3>El USB</h3>
+
                     <p>
-                        Servicio de reparación de aires acondicionados.
+                        Una advertencia misteriosa convirtió el incidente
+                        en una misión de recuperación.
                     </p>
-                </div>
+
+                </article>
+
+                <!-- Recuperación de la empresa -->
+                <article class="card">
+
+                    <span class="num">03</span>
+
+                    <h3>Renacimiento</h3>
+
+                    <p>
+                        Una identidad renovada, contacto alternativo y
+                        herramientas de asistencia vuelven a conectar
+                        el negocio con sus clientes.
+                    </p>
+
+                </article>
 
             </div>
+
         </section>
 
-        <section id="marcas" class="seccion">
-            <h2>Marcas que trabajamos</h2>
+        <!-- Resiliencia y recuperación digital -->
+        <section class="section split">
 
-            <div class="marcas">
-                <span>Lennox</span>
-                <span>TGM</span>
-                <span>Airmax</span>
-                <span>Daikin</span>
-                <span>Mlexus</span>
-            </div>
-        </section>
+            <div>
 
-        <section id="contacto" class="seccion contacto">
-            <h2>Contáctanos</h2>
+                <p class="eyebrow">02 / RESILIENCIA</p>
 
-            <div class="informacion-contacto">
-                <p>
-                    <strong>Teléfono:</strong> 829-880-0419
-                </p>
+                <h2>Más que volver: estar preparados.</h2>
 
                 <p>
-                    <strong>WhatsApp:</strong>
-                    <a href="https://wa.me/18298800419" target="_blank">
-                        Escríbenos por WhatsApp
-                    </a>
+                    La nueva web conserva canales directos de contacto,
+                    funciona sin depender de una API externa para mostrar
+                    sus servicios y permite recuperar la interfaz tras
+                    una interrupción simulada.
                 </p>
 
-                <p>
-                    <strong>Instagram:</strong>
-                    <a href="https://www.instagram.com/airbatservicessrl/" target="_blank">
-                        @airbatservicessrl
-                    </a>
-                </p>
+                <a href="servicios.html" class="textlink">
+                    Conoce las herramientas reinventadas →
+                </a>
 
-                <p>
-                    <strong>Dirección:</strong>
-                    Calle Guajimia #25, Buenos Aires de Herrera.
-                </p>
-
-                <p>
-                    <strong>Horario:</strong>
-                    Lunes a sábado, de 9:00 a.m. a 6:00 p.m.
-                </p>
             </div>
 
-            <h3>Formulario de contacto</h3>
+            <!-- Terminal interactiva y easter egg -->
+            <div class="terminal">
 
-            <form action="#" method="post">
+                <p class="eyebrow">REGISTRO LOCAL</p>
 
-                <label for="nombre">Nombre:</label>
-                <input type="text"
-                       id="nombre"
-                       name="nombre"
-                       placeholder="Escribe tu nombre"
-                       required>
+                <p>&gt; identidad ........ recuperada</p>
 
-                <label for="email">Email:</label>
-                <input type="email"
-                       id="email"
-                       name="email"
-                       placeholder="ejemplo@email.com"
-                       required>
+                <p>&gt; navegación ...... activa</p>
 
-                <label for="mensaje">Mensaje:</label>
-                <textarea id="mensaje"
-                          name="mensaje"
-                          placeholder="Escribe tu mensaje"
-                          rows="5"
-                          required></textarea>
+                <p>&gt; contacto ........ disponible</p>
 
-                <button type="submit">Enviar mensaje</button>
+                <p>
+                    &gt; archivo 07 ......
+                    <button type="button"
+                            id="secreto"
+                            class="secret"
+                            title="Inspeccionar archivo 07">
+                        [ RESTRINGIDO ]
+                    </button>
+                </p>
 
-            </form>
+                <p id="secreto-msg" role="status" hidden></p>
+
+            </div>
+
         </section>
 
-        <section id="blog" class="seccion construccion">
-            <div class="icono-construccion">🔧</div>
-            <h2>Blog</h2>
-            <p>Esta sección está en construcción.</p>
-            <p>Próximamente encontrarás consejos e información sobre aire acondicionado y refrigeración.</p>
-        </section>
+        <!-- Pantalla inicial de error y recuperación -->
+        <dialog id="recuperacion" aria-labelledby="error-title">
 
-        <section id="faq" class="seccion construccion">
-            <div class="icono-construccion">❓</div>
-            <h2>Preguntas frecuentes</h2>
-            <p>Esta sección está en construcción.</p>
-            <p>Próximamente podrás consultar las preguntas más comunes de nuestros clientes.</p>
+            <div class="error-box">
+
+                <p class="eyebrow">
+                    SIMULACIÓN / INCIDENTE 404
+                </p>
+
+                <span class="error-code" aria-hidden="true">
+                    404
+                </span>
+
+                <h2 id="error-title">
+                    Identidad digital no encontrada.
+                </h2>
+
+                <p>
+                    El sistema Airbat ha sido borrado. Inicia el protocolo
+                    REBOOT para recuperar la página.
+                </p>
+
+                <button id="restaurar" type="button" autofocus>
+                    Restaurar Airbat →
+                </button>
+
+                <p class="fine">
+                    Experiencia narrativa ficticia.
+                    No es un error real del navegador.
+                </p>
+
+            </div>
+
+        </dialog>
+
+        <!-- Opción para repetir la simulación -->
+        <section class="section slim">
+
+            <button id="repetir" type="button" class="outline">
+                Repetir simulación del incidente
+            </button>
+
+            <p id="recuperado" role="status"></p>
+
         </section>
 
     </main>
 
+    <!-- Pie de página -->
     <footer>
-        <div class="footer-contenido">
+        <div class="wrap foot">
+
             <div>
-                <h3>Airbat Services SRL</h3>
-                <p>Soluciones en refrigeración y aire acondicionado.</p>
+
+                <strong>AIRBAT / REBOOT</strong>
+
+                <p>
+                    Refrigeración y aire acondicionado · Santo Domingo Oeste.
+                </p>
+
             </div>
 
             <div>
-                <p>WhatsApp: 829-880-0419</p>
-                <p>Buenos Aires de Herrera, Santo Domingo.</p>
+
+                <a href="tel:+18298800419">829-880-0419</a> ·
+
+                <a href="https://www.instagram.com/airbatservicessrl/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <p>
+                    <small>
+                        Proyecto académico. El incidente digital y sus
+                        evidencias son ficticios.
+                    </small>
+                </p>
+
             </div>
+
+        </div>
+    </footer>
+
+    <!-- Botón para abrir el asistente virtual -->
+    <button id="abrir-chat"
+            class="chat-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="chat">
+        Asistente AIRA
+    </button>
+
+    <!-- Asistente virtual -->
+    <aside id="chat"
+           class="chat"
+           hidden
+           aria-label="Asistente virtual">
+
+        <div class="chat-head">
+
+            <strong>AIRA / asistencia</strong>
+
+            <button id="cerrar-chat"
+                    type="button"
+                    class="outline"
+                    aria-label="Cerrar asistente">
+                ×
+            </button>
+
         </div>
 
-        <p class="copyright">
-            &copy; 2026 Airbat Services SRL. Todos los derechos reservados.
-        </p>
-    </footer>
+        <!-- Historial de mensajes -->
+        <div id="mensajes"
+             role="log"
+             aria-live="polite"
+             tabindex="0">
+
+            <p class="bubble bot">
+                ¡Hola! Soy AIRA, un asistente local.
+                Pregúntame por instalación, mantenimiento,
+                reparación, horario o ubicación.
+            </p>
+
+        </div>
+
+        <!-- Preguntas rápidas -->
+        <div class="quick">
+
+            <button type="button" data-pregunta="Servicios">
+                Servicios
+            </button>
+
+            <button type="button" data-pregunta="Horario">
+                Horario
+            </button>
+
+            <button type="button" data-pregunta="Cotización">
+                Cotización
+            </button>
+
+        </div>
+
+        <!-- Formulario del asistente -->
+        <form id="chat-form">
+
+            <label for="pregunta" class="sr">
+                Tu pregunta
+            </label>
+
+            <input id="pregunta"
+                   maxlength="200"
+                   required
+                   placeholder="Escribe tu pregunta">
+
+            <button type="submit">Enviar</button>
+
+        </form>
+
+        <small>
+            Respuestas predefinidas; no utiliza IA externa.
+        </small>
+
+    </aside>
 
 </body>
 

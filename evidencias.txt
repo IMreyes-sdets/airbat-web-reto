@@ -1,0 +1,6 @@
+AIRBAT REBOOT / EXPEDIENTE FICTICIO
+Proyecto académico: Hackeando el Futuro de una Pyme
+E-01: HTTP 404 — identidad digital no encontrada (simulación).
+E-02: USB — «Tu negocio ha sido borrado de la existencia digital» (enunciado).
+E-03: RECOVERY OK — presencia digital restaurada (simulación).
+No representa un incidente de seguridad real ni contiene datos privados.

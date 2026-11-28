@@ -1,303 +1,805 @@
-/* Estilos generales */
+
+/* ========================================
+   VARIABLES Y PALETA DE COLORES
+======================================== */
 
 :root {
-    --color-hover: #d9480f;   /* naranja: color de todos los efectos hover */
+    color-scheme: light;
+
+    --bg: #f1f6f8;
+    --surface: #fff;
+    --text: #142b3a;
+    --muted: #465f6e;
+    --line: #c9dce3;
+    --accent: #006b83;
+    --hot: #b74b16;
+    --button: #006b83;
+    --button-text: #fff;
+    --terminal: #102c3b;
+    --terminal-text: #9ce9ea;
+    --shadow: 0 16px 50px #123b5d15;
 }
+
+
+/* Modo oscuro */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #101b24;
+    --surface: #182a35;
+    --text: #e8f6f8;
+    --muted: #b2ccd5;
+    --line: #34515e;
+    --accent: #68e6e7;
+    --hot: #ffad72;
+    --button: #68e6e7;
+    --button-text: #102b36;
+    --terminal: #09151e;
+    --terminal-text: #9ce9ea;
+    --shadow: 0 16px 50px #0004;
+}
+
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fa;
-    color: #263238;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Navegación */
-
-header {
-    background-color: white;
-    border-bottom: 1px solid #d9e1e8;
+a {
+    color: var(--accent);
+    text-underline-offset: 3px;
 }
 
-.navegacion {
-    max-width: 1100px;
-    margin: auto;
-    padding: 15px 25px;
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.wrap {
+    width: min(1150px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+
+/* ========================================
+   BOTONES Y ENLACES
+======================================== */
+
+button,
+a.btn {
+    cursor: pointer;
+}
+
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--button);
+    color: var(--button-text);
+    border: 1px solid transparent;
+    padding: 0.7rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 44px;
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(0.9);
+}
+
+button.outline,
+.btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--line);
+}
+
+.textlink {
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+
+/* ========================================
+   ENCABEZADO Y NAVEGACIÓN
+======================================== */
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 22px;
+    padding-block: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
 }
 
 .logo {
     display: block;
-    line-height: 0;
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px;
 }
 
 .logo img {
-    height: 56px;
-    width: auto;
+    width: 145px;
+    height: auto;
     display: block;
 }
 
-.menu {
-    display: flex;
-    gap: 18px;
-    align-items: center;
+.brand-tag,
+.eyebrow,
+.num,
+.fine {
+    font: 700 0.76rem/1.5 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.09em;
 }
 
-.menu a {
-    color: #263238;
+.brand-tag,
+.eyebrow,
+.num {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+nav a {
+    color: var(--text);
     text-decoration: none;
-    font-size: 14px;
-    padding: 4px 0;
+    font-weight: 650;
+    padding: 7px 0;
     border-bottom: 2px solid transparent;
 }
 
-.menu a:hover {
-    color: var(--color-hover);
-    border-bottom-color: var(--color-hover);
+nav a[aria-current="page"] {
+    border-color: var(--hot);
+    color: var(--accent);
 }
 
-/* Sección principal */
+
+/* ========================================
+   TIPOGRAFÍA
+======================================== */
+
+h1,
+h2,
+h3,
+p,
+figure {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: clamp(1.55rem, 3vw, 2.3rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 1.18rem;
+    line-height: 1.3;
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+}
+
+.narrow {
+    max-width: 740px;
+}
+
+.fine {
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.accent,
+.glitch {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   SECCIÓN PRINCIPAL
+======================================== */
+
+.hero,
+.pagehero {
+    padding-block: 65px 40px;
+}
 
 .hero {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 30px;
-    background-color: white;
-    display: flex;
-    gap: 35px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
     align-items: center;
-    border-radius: 10px;
 }
 
-.hero-texto {
-    flex: 1;
+.hero-photo {
+    margin: 0;
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
 }
 
-.hero-texto h1 {
-    color: #0066b3;
-    font-size: 38px;
-    margin-top: 10px;
-}
-
-.hero-texto p {
-    font-size: 17px;
-    line-height: 1.6;
-}
-
-.etiqueta {
-    color: #0066b3;
-    font-size: 13px !important;
-    font-weight: bold;
-}
-
-.hero-imagen {
-    flex: 1;
-}
-
-.hero-imagen img {
+.hero-photo img {
+    display: block;
     width: 100%;
-    border-radius: 8px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-.boton {
+.hero-photo figcaption {
+    padding: 12px 16px;
+    font: 700 0.7rem ui-monospace, monospace;
+    color: var(--accent);
+}
+
+.dot {
     display: inline-block;
-    background-color: #0066b3;
-    color: white;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 5px;
-    margin-top: 10px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 0 4px #55b9c52a;
 }
 
-.boton:hover {
-    background-color: var(--color-hover);
+
+/* ========================================
+   EFECTO GLITCH
+======================================== */
+
+.glitch {
+    position: relative;
+    display: inline-block;
 }
 
-/* Secciones */
-
-.seccion {
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 30px;
-    background-color: white;
-    border-radius: 10px;
+.glitch:after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--hot);
+    -webkit-clip-path: inset(45% 0 45% 0);
+    clip-path: inset(45% 0 45% 0);
+    opacity: 0.7;
+    animation: glitch 4s infinite steps(1);
 }
 
-.seccion h2 {
-    color: #0066b3;
-    margin-top: 0;
+@keyframes glitch {
+
+    0%,
+    89%,
+    95%,
+    100% {
+        transform: translate(0);
+        opacity: 0;
+    }
+
+    90% {
+        transform: translate(5px, -2px);
+        opacity: 0.8;
+    }
+
+    93% {
+        transform: translate(-4px, 3px);
+        opacity: 0.7;
+    }
+
 }
 
-.seccion p {
-    line-height: 1.6;
+
+/* ========================================
+   SECCIONES Y DISTRIBUCIÓN
+======================================== */
+
+.section {
+    padding-block: 36px;
+    border-top: 1px solid var(--line);
+    margin-block: 15px;
 }
 
-/* Tarjetas de servicios */
+.grid {
+    display: grid;
+    gap: 16px;
+}
 
-.contenedor-tarjetas {
+.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.slim {
+    padding-block: 18px;
+}
+
+
+/* ========================================
+   TARJETAS DE CONTENIDO
+======================================== */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.num {
+    display: block;
+    margin-bottom: 14px;
+}
+
+
+/* ========================================
+   TERMINAL Y EASTER EGG
+======================================== */
+
+.terminal,
+.evidence pre {
+    background: var(--terminal);
+    color: var(--terminal-text);
+    border-radius: 12px;
+    padding: 24px;
+    font: 0.9rem/1.8 ui-monospace, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.terminal p {
+    margin-bottom: 7px;
+}
+
+.terminal .eyebrow {
+    color: var(--terminal-text);
+}
+
+.secret {
+    background: transparent;
+    color: #ffad72;
+    padding: 0;
+    min-height: 32px;
+    font: inherit;
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   MARCAS Y ETIQUETAS
+======================================== */
+
+.tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 10px;
 }
 
-.tarjeta {
-    flex: 1;
-    min-width: 200px;
-    padding: 20px;
-    background-color: #f4f7fa;
-    border-left: 4px solid #0066b3;
-    border-radius: 6px;
+.tags span {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 30px;
+    padding: 8px 20px;
 }
 
-.tarjeta:hover {
-    border-left-color: var(--color-hover);
-}
 
-.tarjeta h3 {
-    color: #0066b3;
-    margin-top: 0;
-}
-
-/* Marcas */
-
-.marcas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.marcas span {
-    background-color: #eaf3f9;
-    color: #0066b3;
-    padding: 12px 20px;
-    border-radius: 20px;
-    font-weight: bold;
-}
-
-/* Contacto y formulario */
-
-.informacion-contacto {
-    margin-bottom: 30px;
-}
-
-.informacion-contacto a {
-    color: #0066b3;
-}
-
-.informacion-contacto a:hover {
-    color: var(--color-hover);
-}
-
-form {
-    max-width: 600px;
-}
+/* ========================================
+   FORMULARIOS Y COTIZADOR
+======================================== */
 
 label {
     display: block;
-    margin-top: 15px;
-    margin-bottom: 6px;
-    font-weight: bold;
+    font-weight: 700;
+    margin: 12px 0 4px;
 }
 
 input,
+select,
 textarea {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5dc;
-    border-radius: 5px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 0;
 }
 
-button {
-    margin-top: 15px;
-    padding: 12px 20px;
-    background-color: #0066b3;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+form > button {
+    margin-top: 16px;
 }
 
-button:hover {
-    background-color: var(--color-hover);
+output {
+    display: block;
+    font-weight: 750;
+    color: var(--accent);
+    margin-top: 14px;
 }
 
-/* Páginas en construcción */
 
-.construccion {
-    text-align: center;
-    border: 1px dashed #9fb4c5;
-}
-
-.icono-construccion {
-    font-size: 42px;
-}
-
-/* Footer */
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
 
 footer {
-    margin-top: 40px;
-    padding: 30px 25px;
-    background-color: #123b5d;
-    color: white;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 30px 0 80px;
+    margin-top: 30px;
 }
 
-.footer-contenido {
-    max-width: 1100px;
-    margin: auto;
+.foot {
     display: flex;
     justify-content: space-between;
-    gap: 30px;
+    gap: 20px;
 }
 
-.footer-contenido h3 {
-    margin-top: 0;
+.foot p {
+    margin: 6px 0;
+    color: var(--muted);
 }
 
-.copyright {
+
+/* ========================================
+   ASISTENTE VIRTUAL AIRA
+======================================== */
+
+.chat-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 5;
+    box-shadow: var(--shadow);
+}
+
+.chat {
+    position: fixed;
+    right: 20px;
+    bottom: 78px;
+    width: min(360px, calc(100vw - 40px));
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+    z-index: 6;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 12px 45px #0003;
+}
+
+.chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+
+/* Historial de mensajes */
+
+#mensajes {
+    max-height: 220px;
+    overflow: auto;
+    margin: 12px 0;
+}
+
+.bubble {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--bg);
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.bubble.user {
+    border-left: 3px solid var(--hot);
+}
+
+
+/* Preguntas rápidas */
+
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.quick button {
+    font-size: 0.75rem;
+    min-height: 34px;
+    padding: 5px 8px;
+    background: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--line);
+}
+
+
+/* Formulario del asistente */
+
+#chat-form {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+#chat-form button {
+    margin: 0;
+    padding: 7px 10px;
+}
+
+
+/* ========================================
+   PANTALLA DE ERROR Y RECUPERACIÓN
+======================================== */
+
+dialog {
+    width: min(600px, calc(100% - 32px));
+    max-height: 90dvh;
+    overflow: auto;
+    border: 1px solid #367580;
+    border-radius: 18px;
+    background: #0c1e2b;
+    color: #e6f8fb;
+    padding: 0;
+    box-shadow: 0 0 60px #0008;
+}
+
+dialog::backdrop {
+    background: #05111bea;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.error-box {
+    padding: clamp(24px, 6vw, 48px);
     text-align: center;
-    margin: 25px 0 0;
-    font-size: 13px;
 }
 
-/* Adaptación para pantallas pequeñas */
+.error-box .eyebrow,
+.error-box .fine {
+    color: #96d6dd;
+}
+
+.error-code {
+    font: 800 clamp(5rem, 20vw, 10rem)/1 ui-monospace, monospace;
+    color: #66e6e7;
+    text-shadow: 4px 0 #ff8a65;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.error-box button {
+    background: #66e6e7;
+    color: #102b36;
+    margin: 10px 0;
+}
+
+
+/* ========================================
+   EVIDENCIAS DEL INCIDENTE
+======================================== */
+
+.evidence pre {
+    white-space: pre-wrap;
+    font-size: 0.78rem;
+    padding: 12px;
+}
+
+.evidence blockquote {
+    margin: 0 0 18px;
+    border-left: 3px solid var(--hot);
+    padding-left: 12px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+:focus-visible {
+    outline: 3px solid var(--hot);
+    outline-offset: 4px;
+}
+
+.skip {
+    position: absolute;
+    left: 10px;
+    top: -100px;
+    z-index: 100;
+    background: var(--surface);
+    padding: 10px;
+}
+
+.skip:focus {
+    top: 10px;
+}
+
+/* Contenido para lectores de pantalla */
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    -webkit-clip-path: inset(50%);
+    clip-path: inset(50%);
+}
+
+
+/* ========================================
+   DISEÑO RESPONSIVE - TABLETAS
+======================================== */
 
 @media (max-width: 800px) {
 
-    .navegacion {
-        flex-direction: column;
-        gap: 15px;
+    .wrap {
+        width: calc(100% - 32px);
     }
 
-    .logo img {
-        height: 48px;
-    }
-
-    .menu {
+    .nav {
         flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav nav {
+        order: 3;
+        width: 100%;
         justify-content: center;
     }
 
-    .hero {
+    .hero,
+    .split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero,
+    .pagehero {
+        padding-block: 35px 20px;
+    }
+
+    .three {
+        grid-template-columns: 1fr;
+    }
+
+    .foot {
         flex-direction: column;
-        margin: 15px;
     }
 
-    .seccion {
-        margin: 15px;
+    .brand-tag {
+        display: none;
     }
 
-    .hero-texto h1 {
-        font-size: 30px;
+    .card {
+        padding: 20px;
     }
 
-    .footer-contenido {
-        flex-direction: column;
+}
+
+
+/* ========================================
+   DISEÑO RESPONSIVE - CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .two {
+        grid-template-columns: 1fr;
     }
+
+    .logo img {
+        width: 120px;
+    }
+
+    .nav > button {
+        font-size: 0.8rem;
+        padding: 6px 9px;
+    }
+
+    .chat-toggle {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .chat {
+        right: 12px;
+        bottom: 65px;
+        width: calc(100% - 24px);
+    }
+
+    h1 {
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+    }
+
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }

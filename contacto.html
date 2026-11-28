@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Airbat Services SRL: proyecto académico de recuperación digital y servicios de refrigeración.">
+
+    <title>Contacto y evidencias | Airbat Reboot</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip" href="#principal">Saltar al contenido</a>
+
+    <!-- Encabezado y navegación -->
+    <header class="header">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">
+                <span class="logo">
+                    <img src="logo-nav.svg" alt="Airbat Services SRL">
+                </span>
+                <span class="brand-tag">REBOOT / 01</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Historia</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="contacto.html" aria-current="page">Contacto</a>
+            </nav>
+
+            <button id="tema" class="outline" type="button" aria-pressed="false">
+                Modo oscuro
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="principal" class="wrap">
+
+        <!-- Introducción -->
+        <section class="pagehero">
+
+            <p class="eyebrow">03 / CANALES RESTAURADOS</p>
+
+            <h1>
+                Volvamos a <span class="accent">conectar.</span>
+            </h1>
+
+            <p class="lead narrow">
+                Comunícate con Airbat y descubre las pruebas ficticias
+                del incidente digital.
+            </p>
+
+        </section>
+
+        <!-- Información de contacto -->
+        <section class="split section">
+
+            <div>
+                <h2>Contacto directo</h2>
+
+                <p>
+                    <strong>Teléfono:</strong>
+                    <a href="tel:+18298800419">829-880-0419</a>
+                </p>
+
+                <p>
+                    <strong>WhatsApp:</strong>
+                    <a href="https://wa.me/18298800419"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Escríbenos
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Instagram:</strong>
+                    <a href="https://www.instagram.com/airbatservicessrl/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        @airbatservicessrl
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Calle Guajimia #25, Buenos Aires de Herrera,
+                    Santo Domingo Oeste.
+                </p>
+
+                <p>
+                    <strong>Horario:</strong>
+                    Lunes a sábado, 9:00 a. m. – 6:00 p. m.
+                </p>
+
+                <a class="btn secondary"
+                   href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Guajimia+25+Buenos+Aires+de+Herrera+Santo+Domingo+Oeste"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Buscar dirección en Maps ↗
+                </a>
+            </div>
+
+            <!-- Formulario de contacto -->
+            <form id="contact-form" class="card">
+
+                <h2>Prepara tu solicitud</h2>
+
+                <p>
+                    La web genera un mensaje para WhatsApp.
+                    No lo envía automáticamente ni almacena tus datos.
+                </p>
+
+                <label for="nombre">Nombre</label>
+                <input id="nombre"
+                       name="nombre"
+                       required
+                       maxlength="80"
+                       autocomplete="name">
+
+                <label for="email">Correo (opcional)</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       maxlength="120"
+                       autocomplete="email">
+
+                <label for="servicio">Servicio</label>
+                <select id="servicio" name="servicio">
+                    <option>Consulta general</option>
+                    <option>Venta</option>
+                    <option>Instalación</option>
+                    <option>Mantenimiento</option>
+                    <option>Reparación</option>
+                </select>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje"
+                          name="mensaje"
+                          rows="4"
+                          required
+                          maxlength="500"></textarea>
+
+                <button type="submit">
+                    Preparar mensaje
+                </button>
+
+                <p id="contact-status" role="status"></p>
+
+                <a id="enviar-wa"
+                   class="btn"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   hidden>
+                    Continuar a WhatsApp ↗
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- Evidencias del incidente digital -->
+        <section class="section" id="evidencias">
+
+            <p class="eyebrow">EXPEDIENTE / EVIDENCIAS SIMULADAS</p>
+
+            <h2>Pruebas del incidente</h2>
+
+            <p>
+                Material narrativo creado para el ejercicio;
+                no corresponde a un ataque real.
+            </p>
+
+            <div class="grid three">
+
+                <!-- Evidencia 1 -->
+                <article class="card evidence">
+
+                    <p class="num">E-01 / ERROR</p>
+
+                    <pre>HTTP 404
+IDENTIDAD NO ENCONTRADA
+Estado: sin presencia web</pre>
+
+                    <h3>Registro del fallo</h3>
+
+                    <p>
+                        Representación ficticia de la desaparición de la web.
+                    </p>
+
+                </article>
+
+                <!-- Evidencia 2 -->
+                <article class="card evidence">
+
+                    <p class="num">E-02 / USB</p>
+
+                    <blockquote>
+                        «Tu negocio ha sido borrado de la existencia digital».
+                    </blockquote>
+
+                    <h3>Mensaje misterioso</h3>
+
+                    <p>
+                        Extracto del mensaje planteado en el reto.
+                    </p>
+
+                </article>
+
+                <!-- Evidencia 3 -->
+                <article class="card evidence">
+
+                    <p class="num">E-03 / REBOOT</p>
+
+                    <pre>RECOVERY: OK
+CONTACTO: ACTIVO
+IDENTIDAD: RESTAURADA</pre>
+
+                    <h3>Recuperación</h3>
+
+                    <p>
+                        Representación del nuevo portal y sus canales disponibles.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <a class="textlink" href="evidencias.txt" download>
+                Descargar expediente ficticio (.txt) ↓
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="wrap foot">
+
+            <div>
+                <strong>AIRBAT / REBOOT</strong>
+
+                <p>
+                    Refrigeración y aire acondicionado · Santo Domingo Oeste.
+                </p>
+            </div>
+
+            <div>
+
+                <a href="tel:+18298800419">829-880-0419</a> ·
+
+                <a href="https://www.instagram.com/airbatservicessrl/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <p>
+                    <small>
+                        Proyecto académico. El incidente digital y sus
+                        evidencias son ficticios.
+                    </small>
+                </p>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Botón para abrir el asistente virtual -->
+    <button id="abrir-chat"
+            class="chat-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="chat">
+        Asistente AIRA
+    </button>
+
+    <!-- Asistente virtual -->
+    <aside id="chat"
+           class="chat"
+           hidden
+           aria-label="Asistente virtual">
+
+        <div class="chat-head">
+
+            <strong>AIRA / asistencia</strong>
+
+            <button id="cerrar-chat"
+                    type="button"
+                    class="outline"
+                    aria-label="Cerrar asistente">
+                ×
+            </button>
+
+        </div>
+
+        <!-- Historial de mensajes -->
+        <div id="mensajes"
+             role="log"
+             aria-live="polite"
+             tabindex="0">
+
+            <p class="bubble bot">
+                ¡Hola! Soy AIRA, un asistente local.
+                Pregúntame por instalación, mantenimiento,
+                reparación, horario o ubicación.
+            </p>
+
+        </div>
+
+        <!-- Preguntas rápidas -->
+        <div class="quick">
+
+            <button type="button" data-pregunta="Servicios">
+                Servicios
+            </button>
+
+            <button type="button" data-pregunta="Horario">
+                Horario
+            </button>
+
+            <button type="button" data-pregunta="Cotización">
+                Cotización
+            </button>
+
+        </div>
+
+        <!-- Formulario del asistente -->
+        <form id="chat-form">
+
+            <label for="pregunta" class="sr">
+                Tu pregunta
+            </label>
+
+            <input id="pregunta"
+                   maxlength="200"
+                   required
+                   placeholder="Escribe tu pregunta">
+
+            <button type="submit">Enviar</button>
+
+        </form>
+
+        <small>
+            Respuestas predefinidas; no utiliza IA externa.
+        </small>
+
+    </aside>
+
+</body>
+
+</html>
